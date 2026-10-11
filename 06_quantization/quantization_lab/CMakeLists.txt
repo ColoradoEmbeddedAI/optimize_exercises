@@ -134,6 +134,7 @@ add_executable(firmware.elf
     src/syscalls.c
     src/main.cpp
     src/cortex_m_avgpool_fix.cpp    # replaces a buggy upstream kernel; see the file
+    src/cortex_m_linear_fix.cpp     # replaces another (int8 linear loses its bias on Cortex-M4); see the file
 )
 
 target_include_directories(firmware.elf PRIVATE

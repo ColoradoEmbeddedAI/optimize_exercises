@@ -149,7 +149,7 @@ The fp32 test accuracies on 10k images are A 84.69%, C 79.87% (from the pruning 
 
 #### Accuracy and agreement
 
-**Q6.** How much accuracy did int8 cost A and C on the 10k test set? How many images does each int8 build disagree on between host and board? For one disagreeing image, compare the host's and board's logits from `compare_preds.py`: how many output codes apart are they? (The output scale is in `inspect_graph.py` section 1.) Is this rounding or a bug? Contrast it with Step 2.
+**Q6.** How much accuracy did int8 cost A and C on the 10k test set? How many images does each int8 build disagree on between host and board? For a disagreeing image (A may have none; then use C's), compare the host's and board's logits from `compare_preds.py`: how many output codes apart are they? (The output scale is in `inspect_graph.py` section 1.) Is this rounding or a bug? Contrast it with Step 2.
 
 #### Latency
 

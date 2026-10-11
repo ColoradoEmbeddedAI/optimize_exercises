@@ -45,6 +45,7 @@ quantization_lab/
 ├── checkpoints/variant_{A,C}.pt   pre-trained (tracked; provided to students)
 ├── src/main.cpp               firmware: load, 200-image predictions, DWT timing, per-op profile
 ├── src/cortex_m_avgpool_fix.cpp   replaces a buggy upstream kernel (see "Known upstream issues")
+├── src/cortex_m_linear_fix.cpp    replaces another (int8 linear loses its bias on Cortex-M4)
 ├── src/syscalls.c             newlib stubs (from lab0_hello_world_soln)
 ├── scripts/run_build.sh       export + build + flash + capture UART + compare, one build
 ├── CMakeLists.txt / CMakePresets.json / arm-none-eabi.cmake
@@ -178,39 +179,35 @@ Input                  : float32 1x1x32x32, NHWC (channels-last)
 method_pool used (CCM) : 4460 bytes
 
 === Predictions: 200 test images ===
-preds   0: 61361758124391294882949913227952845839630048742552
-preds  50: 97513008776549826708112038351728677313063323612505
+preds   0: 61361758124391294882949913227952865839630048742552
+preds  50: 97513008776549826708112038351728677312063323612505
 preds 100: 97260187589335537741747754302931412861100943748282
 preds 150: 94066809474350793412481824765009415466510995460720
 Board accuracy         : 172/200 correct
-Board matches host     : 198/200
-  image 33: board Coat, host Shirt
-    logits: -2.328 -7.682 -5.587 -1.629 -1.397 -11.872 -1.397 -20.950 -8.846 -7.682
-  image 87: board Dress, host Pullover
-    logits: -3.492 -1.862 -0.233 0.233 -0.233 -12.337 -1.164 -22.580 -8.147 -8.147
+Board matches host     : 200/200
 
 === Latency: method.execute() ===
 Runs                   : 1 warm-up
                          10 timed
-Cycles min/median/max  :    6530351 /   6531092 /   6531092
+Cycles min/median/max  :    6530373 /   6531114 /   6531114
 Median latency         : 38.87 ms
 
 === Per-op profile: Method::step() ===
    0       67738  cortex_m::quantize_per_tensor
    1     2382305  cortex_m::quantized_depthwise_conv2d
-   2      218722  cortex_m::quantized_max_pool2d
+   2      218728  cortex_m::quantized_max_pool2d
    3     3738633  cortex_m::quantized_conv2d
-   4       96690  cortex_m::quantized_max_pool2d
+   4       96696  cortex_m::quantized_max_pool2d
    5       22559  cortex_m::quantized_avg_pool2d
-   6        3116  cortex_m::quantized_linear
+   6        3131  cortex_m::quantized_linear
    7        1386  cortex_m::dequantize_per_tensor
-  total    6531149
+  total    6531176
 Kernel scratch (peak)  : 576 bytes (temp_pool, CCM)
 
 --- Done ---
 ```
 
-`Board matches host` should be 192/200 or better for an int8 build: the CMSIS-NN kernels round a few intermediate values differently from PyTorch, which flips near-tied images. For fp32 builds it should be 20/20. Anything far below means a bug: see handout Part A, Step 3.
+`Board matches host` should be 199/200 or better for an int8 build: CMSIS-NN's integer kernels round a few intermediate values differently from PyTorch's floating-point simulation, which can flip an image whose top two logits are within one code (C-int8's image 176). Before the linear-layer fix (issue 4 below) it was 198/200 and 192/200; if you see disagreements on many images, or logits that are off on several classes the same way every time, suspect a bug, not rounding. For fp32 builds it should be 20/20.
 
 Laptop only:
 
@@ -247,8 +244,8 @@ The difference, A-int8 on the board:
 
 | `CMSIS_NN_UNALIGNED` | conv2 cycles | cycles/MAC | Total | Latency |
 |---|---:|---:|---:|---:|
-| OFF (like the ExecuTorch tree) | 30,922,141 | 26.2 | 34,581,782 | 205.8 ms |
-| ON (default) | 3,738,633 | 3.17 | 6,531,092 | 38.9 ms |
+| OFF (like the ExecuTorch tree) | 30,922,141 | 26.2 | 34,581,808 | 205.8 ms |
+| ON (default) | 3,738,633 | 3.17 | 6,531,114 | 38.9 ms |
 
 To compare yourself (handout Part A, Step 6):
 
@@ -259,13 +256,15 @@ cmake --preset stm32 -DCMSIS_NN_UNALIGNED=ON  && scripts/run_build.sh A int8
 
 ## Known upstream issues (ExecuTorch release/1.2, Cortex-M backend)
 
-The backend is marked WIP upstream and is tested on Cortex-M55 simulators. Three things don't work as-is on a Cortex-M4, and the lab works around each one.
+The backend is marked WIP upstream and is tested on Cortex-M55 simulators. Four things don't work as-is on a Cortex-M4, and the lab works around each one.
 
 1. **`quantized_avg_pool2d` fails on Cortex-M4 (error 0x1, Internal).** The kernel calls CMSIS-NN's `arm_avgpool_s8` without a scratch buffer. On the M55 (MVE) build of CMSIS-NN the function needs none; on the M4 (DSP) build it needs `channels × 4` bytes and returns an argument error. Every model with an average pool (Model B2's GAP) fails. **Workaround:** `src/cortex_m_avgpool_fix.cpp` is a copy of the kernel that allocates the buffer from the temp allocator. It defines the same function, so the linker takes it instead of the original in `libcortex_m_kernels.a`. Nothing in `~/executorch` is modified.
 2. **A ReLU that doesn't directly follow a conv or linear stays a portable `aten::relu` on int8 data**, and the portable kernel clamps at 0 instead of the zero point. In the pool-then-ReLU order, that's wrong: 23.5% accuracy on the board. **Workaround:** int8 builds use conv → ReLU → pool, where the quantizer fuses ReLU into the conv. This is handout Part A, Step 3, on purpose.
 3. **The lowering leaves dead constants in the `.pte`**: the original NCHW int8 weights (only the NHWC copies are used), the per-channel scale and zero-point tensors (int64 zero points), and the FC's original bias (it's folded into the kernel sum). That's 5,752 B of A-int8's 18,104 B. **Workaround (optional):** `export_model.py --strip-unused`. Off by default, so students see the toolchain's real output (handout Q1).
 
-The firmware also prints which instruction failed whenever `execute()` fails. That's how issue 1 was found.
+4. **Every int8 linear layer loses its bias on Cortex-M4, silently.** The lowering (`convert_to_cortex_m_pass.py`) folds the bias and the input zero point into a precomputed `kernel_sum` vector and passes no bias. The kernel hands `kernel_sum` to CMSIS-NN in `ctx.buf`, which only the Helium (M55/M85) build reads; the M4 (DSP) build ignores it (`(void)kernel_sum;` in `arm_nn_vec_mat_mult_t_s8.c`) and starts each accumulator from the null bias. No error is reported. In Model B2 it affects the final FC: board/host agreement was 198/200 (A) and 192/200 (C) instead of 200/200 and 199/200. **Workaround:** `src/cortex_m_linear_fix.cpp`, a copy of the kernel that, on non-Helium builds, passes `kernel_sum` as the bias and 0 as the input offset (the same arithmetic). It replaces the original the same way as issue 1's fix. Added 2026-10-10, after the lab's first captures; found while building the characterization lab, whose model has three linear layers.
+
+The firmware also prints which instruction failed whenever `execute()` fails. That's how issue 1 was found. Issue 4 has no failing instruction; it was found by comparing a truncated model's raw output on the board with the laptop's, layer by layer.
 
 ## Implementation notes
 
