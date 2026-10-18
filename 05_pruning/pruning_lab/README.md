@@ -58,7 +58,7 @@ pruning_lab/
 
 The same setup as every other ExecuTorch project in this course:
 
-- `arm-none-eabi-gcc` 13.x, OpenOCD, CMake, and Ninja
+- `arm-none-eabi-gcc` 13.x, OpenOCD, CMake, and Ninja (macOS: `brew install --cask gcc-arm-embedded` installs Arm's 15.x toolchain, which also works; `brew install open-ocd cmake ninja picocom` for the rest)
 - ExecuTorch **release/1.2**, built for Cortex-M4 at `~/executorch/executorch-build/cortex-m4`, **with this lab's six ops in its op list**. `cmake --preset stm32` checks this; see "ExecuTorch kernels" below if it fails.
 - The ExecuTorch Python venv at `~/executorch/et-env`
 
@@ -94,12 +94,13 @@ Board, one variant at a time (about 40 s each for A and B, 20 s for C):
 scripts/run_variant.sh A          # UART on /dev/ttyUSB0; override with UART=/dev/ttyUSBn
 ```
 
-The script does exactly the steps below. Students without the script (or on macOS, where `stty -F` differs) can do them by hand:
+The script does exactly the steps below. Students without the script can do them by hand. (The script also runs on macOS, where it uses the first `/dev/cu.usbserial-*` adapter it finds.)
 
 ```bash
 python3 python/export_variants.py --variant A
 cmake --build --preset stm32 --target flash
 picocom -b 115200 --imap lfcrlf /dev/ttyUSB0      # then reset the board
+# macOS: the adapter is /dev/cu.usbserial-* (ls /dev/cu.*), not /dev/ttyUSB0; brew install picocom
 ```
 
 What the board prints (variant A, real capture):
@@ -177,7 +178,7 @@ aten::mul.out,aten::add.out"
 # Reconfigure the existing tree; every other option stays as it was cached.
 cmake -S ~/executorch/executorch -B ~/executorch/executorch-build/cortex-m4 \
   -DEXECUTORCH_SELECT_OPS_LIST="$OPS"
-cmake --build ~/executorch/executorch-build/cortex-m4 -j$(nproc)
+cmake --build ~/executorch/executorch-build/cortex-m4 -j$(nproc)  # macOS: -j$(sysctl -n hw.ncpu)
 ```
 
 Then reconfigure this project so the check runs again: `rm -rf build && cmake --preset stm32`.

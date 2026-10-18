@@ -126,6 +126,7 @@ flashing, logging to a file (exit with `Ctrl-A` then `Ctrl-X`):
 
 ```bash
 picocom -b 115200 --imap lfcrlf --logfile f32-hard.txt /dev/ttyUSB0
+# macOS: the adapter is /dev/cu.usbserial-* (ls /dev/cu.*), not /dev/ttyUSB0; brew install picocom
 ```
 
 Then flash from the first terminal:
@@ -136,7 +137,9 @@ cmake --build build/f32-hard --target flash
 
 Press the board's RESET button with picocom running to rerun. If
 `/dev/ttyUSB0` doesn't exist, check `ls /dev/ttyUSB* /dev/ttyACM*`. If it
-exists but won't open, add yourself to the `dialout` group.
+exists but won't open, add yourself to the `dialout` group. On macOS,
+look with `ls /dev/cu.*`: the adapter is `/dev/cu.usbserial-*` (CP210x:
+`/dev/cu.SLAB_USBtoUART`), and no group is needed.
 
 Output looks like this. The labels and formatting are real; the numbers
 are placeholders:

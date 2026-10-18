@@ -76,7 +76,7 @@ It prints one row per variant:
 | `pair est.` | `memory_calc.py`'s pair-model peak activation estimate |
 | `test acc` | accuracy on 10,000 test images |
 
-**`scripts/run_variant.sh X`** (board, about 40 s) exports variant X, builds, flashes, and prints the board's report. Use `UART=/dev/ttyUSBn` if your adapter isn't `/dev/ttyUSB0`. The report includes:
+**`scripts/run_variant.sh X`** (board, about 40 s) exports variant X, builds, flashes, and prints the board's report. Use `UART=/dev/ttyUSBn` if your adapter isn't `/dev/ttyUSB0`. On macOS the script uses the first `/dev/cu.usbserial-*` adapter it finds (CP210x: `/dev/cu.SLAB_USBtoUART`). The report includes:
 
 - `Board matches host`: the board's predictions on 10 test images compared with PyTorch's. This checks the export; it is **not** an accuracy measurement. If it's ever less than 10/10, stop and ask.
 - `.pte size` and `Planned arena`: the program size, and the activation arena the runtime allocates
@@ -88,6 +88,7 @@ Without the script:
 python3 python/export_variants.py --variant X
 cmake --build --preset stm32 --target flash
 picocom -b 115200 --imap lfcrlf /dev/ttyUSB0      # then press the board's reset button
+# macOS: the adapter is /dev/cu.usbserial-* (ls /dev/cu.*), not /dev/ttyUSB0; brew install picocom
 ```
 
 ---

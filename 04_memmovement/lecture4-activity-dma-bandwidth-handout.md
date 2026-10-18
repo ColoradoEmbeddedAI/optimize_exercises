@@ -53,7 +53,7 @@ cmake --build --preset stm32
 cmake --build build --target flash
 ```
 
-Then connect a 3.3V USB-UART adapter to the Discovery board's P2 header (USART2: PA2 = TX) and open a terminal at 115200 8N1 (e.g. `picocom -b 115200 --imap lfcrlf /dev/ttyUSB0`) to read the results. Reset the board (or re-run the `flash` target) to rerun the measurements.
+Then connect a 3.3V USB-UART adapter to the Discovery board's P2 header (USART2: PA2 = TX) and open a terminal at 115200 8N1 (e.g. `picocom -b 115200 --imap lfcrlf /dev/ttyUSB0`; on macOS the adapter is `/dev/cu.usbserial-*` and picocom comes from `brew install picocom`) to read the results. Reset the board (or re-run the `flash` target) to rerun the measurements.
 
 The firmware prints all of Part 1's and Part 2's results in one continuous stream, starting the moment the board boots — there's no pause between sections, so capture the whole output in one run.
 

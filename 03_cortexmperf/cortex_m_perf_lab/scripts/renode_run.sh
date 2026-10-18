@@ -14,6 +14,7 @@
 #
 # Assumes Renode's portable release at ~/renode_portable with its venv at
 # ~/renode_portable/renode-venv (override the directory with RENODE_HOME).
+# On macOS the portable release is Renode.app, with the binary inside it.
 set -euo pipefail
 
 preset="${1:-}"
@@ -30,8 +31,17 @@ elf="$proj/build/$preset/firmware.elf"
 }
 
 renode_home="${RENODE_HOME:-$HOME/renode_portable}"
-export PATH="$renode_home/renode-venv/bin:$renode_home:$PATH"
+export PATH="$renode_home/renode-venv/bin:$renode_home:$renode_home/Renode.app/Contents/MacOS:$PATH"
 command -v renode >/dev/null || { echo "renode not found in $renode_home" >&2; exit 1; }
+
+# GNU timeout isn't on macOS by default (Homebrew's coreutils installs it as
+# gtimeout); perl's alarm does the same job and ships with macOS.
+run_with_timeout() {
+    if command -v timeout >/dev/null; then timeout "$@"
+    elif command -v gtimeout >/dev/null; then gtimeout "$@"
+    else perl -e 'alarm shift; exec @ARGV or die "exec: $!"' "$@"
+    fi
+}
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
@@ -58,7 +68,7 @@ echo "Running $preset under Renode (takes about 10 seconds)..."
 # the script to the end and exits.
 # timeout: a normal run takes ~6 s. If a command above fails, Renode drops
 # to its monitor instead of reaching 'quit' -- don't hang if it does.
-if ! timeout 60 renode --disable-gui --console "$tmp/run.resc" \
+if ! run_with_timeout 60 renode --disable-gui --console "$tmp/run.resc" \
         < /dev/null > "$tmp/renode.log" 2>&1; then
     echo "Renode failed or timed out; its log:" >&2
     cat "$tmp/renode.log" >&2

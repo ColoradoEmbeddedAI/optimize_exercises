@@ -242,6 +242,7 @@ Then connect a 3.3V USB-UART adapter to the Discovery board's P2 header
 
 ```bash
 picocom -b 115200 --imap lfcrlf /dev/ttyUSB0
+# macOS: the adapter is /dev/cu.usbserial-* (ls /dev/cu.*), not /dev/ttyUSB0; brew install picocom
 ```
 
 Expect output in this shape (labels and formatting are real; the numeric

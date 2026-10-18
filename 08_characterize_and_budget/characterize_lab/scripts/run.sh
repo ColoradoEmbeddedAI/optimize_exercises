@@ -40,6 +40,12 @@ done
 [ -n "$runs" ] && name="$name-runs$runs"
 
 proj="$(cd "$(dirname "$0")/.." && pwd)"
+# Linux: /dev/ttyUSB0. macOS names USB-serial adapters /dev/cu.usbserial-*
+# (FTDI, CH340), /dev/cu.SLAB_USBtoUART* (CP210x) or /dev/cu.wchusbserial*;
+# use the first one found. Use cu.*, not tty.*: tty.* blocks waiting for DCD.
+if [ -z "${UART:-}" ] && [ "$(uname)" = Darwin ]; then
+    UART="$(ls /dev/cu.usbserial* /dev/cu.SLAB_USBtoUART* /dev/cu.wchusbserial* 2>/dev/null | head -1 || true)"
+fi
 uart="${UART:-/dev/ttyUSB0}"
 [ -e "$uart" ] || { echo "no UART adapter at $uart (set UART=...)" >&2; exit 1; }
 mkdir -p "$proj/results"
@@ -78,10 +84,12 @@ rm -f "$blog"
 
 # Listen before flashing: the firmware runs once, right after the reset
 # that ends programming, and prints everything in one go.
-stty -F "$uart" 115200 cs8 -cstopb -parenb raw -echo
 tmp="$(mktemp)"
 trap 'kill "$catpid" 2>/dev/null || true; rm -f "$tmp"' EXIT
-cat "$uart" > "$tmp" &
+# stty on stdin rather than stty -F/-f: GNU and BSD stty agree on that, and
+# macOS resets the port settings when the last open file on it closes, so
+# they must be applied on the same open file cat then reads.
+( stty 115200 cs8 -cstopb -parenb raw -echo; exec cat ) < "$uart" > "$tmp" &
 catpid=$!
 
 openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c "transport select hla_swd" \

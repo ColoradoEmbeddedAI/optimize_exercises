@@ -54,7 +54,7 @@ characterize_lab/
 
 ## Prerequisites
 
-Everything the quantization lab needed (its README, "Prerequisites"): the ExecuTorch venv at `~/executorch/et-env`, the `~/executorch/executorch-build/cortex-m4-cmsis` tree with the Cortex-M backend, CMSIS-NN v7.0.0 at `~/executorch/CMSIS-NN`, `arm-none-eabi-gcc` 13.x, OpenOCD, CMake, Ninja, and a 3.3 V USB-UART adapter on PA2 (`/dev/ttyUSB0`).
+Everything the quantization lab needed (its README, "Prerequisites"): the ExecuTorch venv at `~/executorch/et-env`, the `~/executorch/executorch-build/cortex-m4-cmsis` tree with the Cortex-M backend, CMSIS-NN v7.0.0 at `~/executorch/CMSIS-NN`, `arm-none-eabi-gcc` 13.x, OpenOCD, CMake, Ninja, and a 3.3 V USB-UART adapter on PA2 (`/dev/ttyUSB0`; `/dev/cu.usbserial-*` on macOS).
 
 This lab does **not** depend on that tree's `EXECUTORCH_SELECT_OPS_LIST`: the firmware build registers the portable kernels the model needs by itself (see "Selective build" below).
 
@@ -71,7 +71,7 @@ cmake -S executorch -B $B -G Ninja -DCMAKE_BUILD_TYPE=Release \
   -DEXECUTORCH_BUILD_XNNPACK=OFF -DEXECUTORCH_ENABLE_LOGGING=ON \
   -Dprotobuf_BUILD_TESTS=OFF -Dprotobuf_BUILD_EXAMPLES=OFF
 cmake --build $B --target executor_runner -j8
-# The build writes host (x86) flatcc libraries into the ExecuTorch source tree,
+# The build writes host (x86, or arm64 on Apple silicon) flatcc libraries into the ExecuTorch source tree,
 # executorch/third-party/flatcc/{lib,bin}, where the Cortex-M trees keep their
 # ARM libflatccrt.a. Put the ARM one back afterwards:
 rm -f executorch/third-party/flatcc/lib/libflatccrt.a

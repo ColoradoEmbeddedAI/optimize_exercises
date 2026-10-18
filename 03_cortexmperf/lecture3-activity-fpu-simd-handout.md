@@ -68,6 +68,7 @@ The firmware prints its result once, as soon as it starts, so **start picocom be
 
 ```bash
 picocom -b 115200 --imap lfcrlf --logfile f32-hard.txt /dev/ttyUSB0
+# macOS: the adapter is /dev/cu.usbserial-* (ls /dev/cu.*), not /dev/ttyUSB0; brew install picocom
 ```
 
 Then flash from your first terminal:
@@ -78,7 +79,7 @@ cmake --build build/f32-hard --target flash
 
 The flash terminal shows OpenOCD's programming progress, ending with `shutdown command invoked`. The **results appear in picocom** (and are saved in `f32-hard.txt`) a moment later, once the board resets and runs. Exit picocom with `Ctrl-A` then `Ctrl-X`. Use a new log file for each configuration. To rerun without reflashing, press the board's black RESET button while picocom is running.
 
-If `/dev/ttyUSB0` doesn't exist, look for the adapter with `ls /dev/ttyUSB* /dev/ttyACM*`. If it exists but won't open, add yourself to the `dialout` group (`sudo usermod -aG dialout $USER`, then log out and back in). If picocom shows nothing after flashing, it was probably started too late; press RESET.
+If `/dev/ttyUSB0` doesn't exist, look for the adapter with `ls /dev/ttyUSB* /dev/ttyACM*`. If it exists but won't open, add yourself to the `dialout` group (`sudo usermod -aG dialout $USER`, then log out and back in). On macOS, look with `ls /dev/cu.*`: USB-UART adapters appear as `/dev/cu.usbserial-*` (CP210x: `/dev/cu.SLAB_USBtoUART`), and no group is needed. If picocom shows nothing after flashing, it was probably started too late; press RESET.
 
 **Every board run, check two lines before recording anything:** `Build config:` names the float ABI you meant to build, and the `result` line says `match` (q15) or shows ~1024000 (float32).
 

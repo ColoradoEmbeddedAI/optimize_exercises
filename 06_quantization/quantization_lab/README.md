@@ -73,9 +73,15 @@ git clone https://git.gitlab.arm.com/tosa/tosa-tools.git
 cd tosa-tools && git checkout v2025.11.2
 # scikit-build-core 0.12+ rejects this package's pyproject.toml; pin the build backend.
 echo "scikit-build-core==0.11.6" > /tmp/skb.txt
-PIP_CONSTRAINT=/tmp/skb.txt CMAKE_POLICY_VERSION_MINIMUM=3.5 BUILD_PYBIND=1 \
+# pip 25.3+ no longer applies PIP_CONSTRAINT to build dependencies, so set PIP_BUILD_CONSTRAINT too.
+# macOS: Apple clang rejects this package's std::is_floating_point specialization as an
+#   error; prefix the command with CXXFLAGS=-Wno-invalid-specialization.
+PIP_CONSTRAINT=/tmp/skb.txt PIP_BUILD_CONSTRAINT=/tmp/skb.txt CMAKE_POLICY_VERSION_MINIMUM=3.5 BUILD_PYBIND=1 \
     pip install --no-dependencies ./serialization
 python3 -c "from executorch.backends.cortex_m.quantizer.quantizer import CortexMQuantizer; print('ok')"
+# If that fails with "aten.transpose has no overload name 'Dimname'", the venv's torch is
+# newer than ExecuTorch 1.2 supports (it pins 2.11.0):
+#   pip install torch==2.11.0 torchvision==0.26.0
 ```
 
 ### 2. CMSIS-NN source
@@ -118,7 +124,7 @@ cmake -S executorch -B executorch-build/cortex-m4-cmsis -G Ninja \
   -DEXECUTORCH_XNNPACK_ENABLE_KLEIDI=OFF -DEXECUTORCH_XNNPACK_SHARED_WORKSPACE=OFF \
   -DMAX_KERNEL_NUM=128 \
   -DEXECUTORCH_SELECT_OPS_LIST="$OPS"
-cmake --build executorch-build/cortex-m4-cmsis -j$(nproc)
+cmake --build executorch-build/cortex-m4-cmsis -j$(nproc)  # macOS: -j$(sysctl -n hw.ncpu)
 ```
 
 What each unusual option is for:
@@ -158,12 +164,13 @@ scripts/run_build.sh A int8 --order pool-relu   # any extra arguments go to expo
 
 Run times: A-fp32 about 50 s (1.4 s per inference: 20 predictions, 11 timing runs, one profiled run), C-fp32 about 20 s, int8 builds under 10 s.
 
-The script does the steps below, then runs `compare_preds.py`. By hand (or on macOS, where `stty -F` differs):
+The script does the steps below, then runs `compare_preds.py`. By hand (the script also runs on macOS, where it uses the first `/dev/cu.usbserial-*` adapter it finds):
 
 ```bash
 python3 python/export_model.py --variant A --precision int8
 cmake --build --preset stm32 --target flash
 picocom -b 115200 --imap lfcrlf /dev/ttyUSB0      # then reset the board; save the output to results/A-int8.txt
+# macOS: the adapter is /dev/cu.usbserial-* (ls /dev/cu.*), not /dev/ttyUSB0; brew install picocom
 python3 python/compare_preds.py A-int8
 ```
 

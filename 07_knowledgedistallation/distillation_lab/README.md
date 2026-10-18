@@ -84,12 +84,13 @@ scripts/run_board.sh teacher fp32       # fails to link, on purpose (handout Par
 python3 python/part5_fit.py             # now includes the board's numbers
 ```
 
-By hand (or on macOS, where `stty -F` differs):
+By hand (the script also runs on macOS, where it uses the first `/dev/cu.usbserial-*` adapter it finds):
 
 ```bash
 python3 python/export_mlp.py --model 3c --precision int8
 cmake --preset stm32 && cmake --build --preset stm32 --target flash
 picocom -b 115200 --imap lfcrlf /dev/ttyUSB0      # reset the board; save the output to results/3c-int8.txt
+# macOS: the adapter is /dev/cu.usbserial-* (ls /dev/cu.*), not /dev/ttyUSB0; brew install picocom
 python3 python/compare_preds.py 3c-int8
 ```
 

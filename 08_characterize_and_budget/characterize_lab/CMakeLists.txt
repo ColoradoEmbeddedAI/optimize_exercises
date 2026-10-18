@@ -206,10 +206,16 @@ set_source_files_properties(src/microbench.c PROPERTIES COMPILE_OPTIONS "-O2")
 target_link_libraries(microbench.elf PRIVATE c m gcc)
 target_link_options(microbench.elf PRIVATE ${LINK_OPTIONS} -Wl,-Map=${CMAKE_BINARY_DIR}/microbench.map)
 
+# Use the binutils that sit next to the compiler found by the toolchain file
+# (CMake sets CMAKE_OBJCOPY from it) rather than whatever is on PATH -- on
+# macOS the Arm toolchain often isn't on PATH at all.
+get_filename_component(ARM_TOOLCHAIN_BIN "${CMAKE_C_COMPILER}" DIRECTORY)
+find_program(ARM_SIZE arm-none-eabi-size HINTS "${ARM_TOOLCHAIN_BIN}" REQUIRED)
+
 foreach(elf firmware microbench)
     add_custom_command(TARGET ${elf}.elf POST_BUILD
-        COMMAND arm-none-eabi-objcopy -O binary ${elf}.elf ${elf}.bin
-        COMMAND arm-none-eabi-size ${elf}.elf
+        COMMAND ${CMAKE_OBJCOPY} -O binary ${elf}.elf ${elf}.bin
+        COMMAND ${ARM_SIZE} ${elf}.elf
         COMMENT "${elf}.bin; size:")
 endforeach()
 

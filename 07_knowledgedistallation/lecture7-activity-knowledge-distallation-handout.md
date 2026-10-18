@@ -223,7 +223,7 @@ scripts/run_board.sh 3a int8      # the Part 3a student: 1,000 labels, CE only
 scripts/run_board.sh 3c fp32      # the 3c student, fp32, portable kernels
 ```
 
-`UART=/dev/ttyUSBn` picks another adapter. The board classifies 200 embedded MNIST test images (20 per digit), checks each prediction against the laptop's, and times `method.execute()` with the DWT cycle counter. Then rerun Step 1: `part5_fit.py` adds the board's numbers to its table.
+`UART=/dev/ttyUSBn` picks another adapter. On macOS the script uses the first `/dev/cu.usbserial-*` adapter it finds (CP210x: `/dev/cu.SLAB_USBtoUART`). The board classifies 200 embedded MNIST test images (20 per digit), checks each prediction against the laptop's, and times `method.execute()` with the DWT cycle counter. Then rerun Step 1: `part5_fit.py` adds the board's numbers to its table.
 
 *Predict first:* which numbers will differ between `3c-int8` and `3a-int8`?
 

@@ -147,9 +147,15 @@ target_link_options(firmware.elf PRIVATE
     -Wl,-Map=${CMAKE_BINARY_DIR}/firmware.map
 )
 
+# Use the binutils that sit next to the compiler found by the toolchain file
+# (CMake sets CMAKE_OBJCOPY from it) rather than whatever is on PATH -- on
+# macOS the Arm toolchain often isn't on PATH at all.
+get_filename_component(ARM_TOOLCHAIN_BIN "${CMAKE_C_COMPILER}" DIRECTORY)
+find_program(ARM_SIZE arm-none-eabi-size HINTS "${ARM_TOOLCHAIN_BIN}" REQUIRED)
+
 add_custom_command(TARGET firmware.elf POST_BUILD
-    COMMAND arm-none-eabi-objcopy -O binary firmware.elf firmware.bin
-    COMMAND arm-none-eabi-size firmware.elf
+    COMMAND ${CMAKE_OBJCOPY} -O binary firmware.elf firmware.bin
+    COMMAND ${ARM_SIZE} firmware.elf
     COMMENT "Generating firmware.bin; firmware size:"
 )
 

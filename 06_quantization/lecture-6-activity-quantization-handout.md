@@ -54,7 +54,7 @@ Each variant runs at two precisions, so there are four **builds**: `A-fp32`, `A-
 
 ### The tools
 
-**`scripts/run_build.sh A int8`** (board, under 10 s for int8; about 50 s for A-fp32, 20 s for C-fp32) exports a build, compiles, flashes, saves the board's report to `results/A-int8.txt`, and runs `compare_preds.py` on it. Any extra arguments go to `export_model.py` (e.g. `--order pool-relu`). Use `UART=/dev/ttyUSBn` if your adapter isn't `/dev/ttyUSB0`. The report includes:
+**`scripts/run_build.sh A int8`** (board, under 10 s for int8; about 50 s for A-fp32, 20 s for C-fp32) exports a build, compiles, flashes, saves the board's report to `results/A-int8.txt`, and runs `compare_preds.py` on it. Any extra arguments go to `export_model.py` (e.g. `--order pool-relu`). Use `UART=/dev/ttyUSBn` if your adapter isn't `/dev/ttyUSB0`. On macOS the script uses the first `/dev/cu.usbserial-*` adapter it finds (CP210x: `/dev/cu.SLAB_USBtoUART`). The report includes:
 
 | Line | Meaning |
 |---|---|
