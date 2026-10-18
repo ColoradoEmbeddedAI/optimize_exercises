@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 420" width="1240" height="420" role="img" aria-labelledby="title desc">
+<title id="title">Four ways the int8 mapping went wrong, and where each one shows up</title>
+<desc id="desc">1. x.mean instead of adaptive average pooling: loads, then execute fails with 0x12 at aten::mean. 2. ReLU after the residual add: the lowering can't fuse it; the laptop's check of the lowered graph already disagrees (309 of 1000), the board agrees with the laptop on 34 of 100. 3. Attention pooling: correct on the laptop (992 of 1000), wrong on the board (13 of 100): tensor layout. 4. int8 linear layers lose their bias on a Cortex-M4: board 92 of 100 without the fix.</desc>
+<rect width="1240" height="420" rx="10" fill="#ffffff"/>
+<text x="40.0" y="36.0" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="start">Four ways the int8 mapping went wrong, and where each one shows up</text>
+<text x="40.0" y="80.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="start">written as</text>
+<text x="330.0" y="80.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="start">laptop: lowered vs int8 model</text>
+<text x="600.0" y="80.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="start">board vs laptop</text>
+<text x="860.0" y="80.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="start">cause</text>
+<rect x="30.0" y="100.0" width="1180.0" height="64.0" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="620.0" y="137.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle"></text>
+<text x="40.0" y="130.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="start">x.mean(dim=(2, 3))</text>
+<text x="330.0" y="130.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="start">—</text>
+<text x="600.0" y="112.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#eb6834" text-anchor="start">loads, then execute</text>
+<text x="600.0" y="130.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#eb6834" text-anchor="start">fails: 0x12 at</text>
+<text x="600.0" y="148.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#eb6834" text-anchor="start">aten::mean</text>
+<text x="860.0" y="121.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="start">the portable mean kernel rejects a</text>
+<text x="860.0" y="139.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="start">channels-last input</text>
+<rect x="30.0" y="176.0" width="1180.0" height="64.0" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="620.0" y="213.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle"></text>
+<text x="40.0" y="206.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="start">ReLU after the residual add</text>
+<text x="330.0" y="206.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#eb6834" text-anchor="start">309 / 1000 agree ✗</text>
+<text x="600.0" y="206.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#eb6834" text-anchor="start">34 / 100 ✗</text>
+<text x="860.0" y="197.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="start">ReLU can't fuse into the add; the</text>
+<text x="860.0" y="215.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="start">portable ReLU runs on int8 codes</text>
+<rect x="30.0" y="252.0" width="1180.0" height="64.0" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="620.0" y="289.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle"></text>
+<text x="40.0" y="273.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="start">attention pooling (flatten +</text>
+<text x="40.0" y="291.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="start">bmm)</text>
+<text x="330.0" y="282.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="start">992 / 1000 agree ✓</text>
+<text x="600.0" y="282.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#eb6834" text-anchor="start">13 / 100 ✗</text>
+<text x="860.0" y="273.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="start">a view of channels-last memory is</text>
+<text x="860.0" y="291.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="start">recorded as contiguous</text>
+<rect x="30.0" y="328.0" width="1180.0" height="64.0" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="620.0" y="365.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle"></text>
+<text x="40.0" y="358.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="start">any int8 linear layer</text>
+<text x="330.0" y="358.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="start">996 / 1000 agree ✓</text>
+<text x="600.0" y="349.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#eb6834" text-anchor="start">92 / 100 ✗ (99 / 100</text>
+<text x="600.0" y="367.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#eb6834" text-anchor="start">with the fix)</text>
+<text x="860.0" y="349.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="start">the bias is folded where only Helium</text>
+<text x="860.0" y="367.0" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="start">cores (M55/M85) read it</text>
+</svg>
