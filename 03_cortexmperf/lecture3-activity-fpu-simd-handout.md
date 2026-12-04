@@ -34,7 +34,7 @@ CPI = 1.0 would mean Renode's prediction was perfect. Anything above 1.0 is the 
 All commands below are run from the lab project directory:
 
 ```bash
-cd memory_lectures/03_cortexmperf/cortex_m_perf_lab
+cd optimize_exercises/03_cortexmperf/cortex_m_perf_lab
 ```
 
 ### Building

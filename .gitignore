@@ -18,7 +18,7 @@ model_b_memory_profile.json
 
 # 06_quantization/quantization_lab: same pattern as pruning_lab.
 # checkpoints/ is tracked (provided to students). figures/ generates the
-# lecture's diagrams and is teacher-only (it lives in memory_exercises_private).
+# lecture's diagrams and is teacher-only (it lives in optimize_exercises_private).
 06_quantization/quantization_lab/data/
 06_quantization/quantization_lab/build/
 06_quantization/quantization_lab/generated/
@@ -43,7 +43,7 @@ model_b_memory_profile.json
 # 08_characterize_and_budget/characterize_lab and 09_op_mapping_delegation/mapping_lab:
 # same pattern. checkpoints/ is tracked (provided). figures/ and the number
 # checker (scripts/check_numbers.*) are teacher-only and live in
-# memory_exercises_private.
+# optimize_exercises_private.
 08_characterize_and_budget/characterize_lab/data/
 08_characterize_and_budget/characterize_lab/build/
 08_characterize_and_budget/characterize_lab/generated/

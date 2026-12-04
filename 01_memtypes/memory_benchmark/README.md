@@ -19,7 +19,7 @@ HAL, `cmake --preset stm32`.
 - `HAL_Init()` / `SystemClock_Config()` / CMSIS `CoreDebug`/`DWT` structs
   / `__disable_irq()`/`__enable_irq()` intrinsics → replaced with direct
   register access via `stm32f407.h` (same pattern as
-  `wakeword_et_dev/src/hal.c` and `lab0_hello_world_soln`) and inline
+  `wakeword_et_dev/src/hal.c` and `lab0_hello_world_provided`) and inline
   `cpsid`/`cpsie` asm.
 - `printf`/`SystemCoreClock` → this repo's newlib stubs
   (`src/syscalls.c`) don't implement a real `snprintf`/`vsnprintf` (no
@@ -41,7 +41,7 @@ This project's `stm32f407.ld` has a working `.ccmram` output section —
 benchmark to mean anything. (Activity 1's `map_file_demo/` used to be a
 comparable from-scratch project with CCM RAM deliberately left unused,
 for a before/after diff — it's now just the pre-built
-`firmware.elf`/`firmware.map` from `lab0_hello_world_soln`, whose own CCM
+`firmware.elf`/`firmware.map` from the Lab 0 reference solution, whose own CCM
 RAM section is fully wired up too, so there's no longer a "before"
 example to diff against in this repo.)
 

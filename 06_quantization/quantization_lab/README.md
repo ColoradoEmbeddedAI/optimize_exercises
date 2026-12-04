@@ -46,7 +46,7 @@ quantization_lab/
 ├── src/main.cpp               firmware: load, 200-image predictions, DWT timing, per-op profile
 ├── src/cortex_m_avgpool_fix.cpp   replaces a buggy upstream kernel (see "Known upstream issues")
 ├── src/cortex_m_linear_fix.cpp    replaces another (int8 linear loses its bias on Cortex-M4)
-├── src/syscalls.c             newlib stubs (from lab0_hello_world_soln)
+├── src/syscalls.c             newlib stubs (from lab0_hello_world_provided)
 ├── scripts/run_build.sh       export + build + flash + capture UART + compare, one build
 ├── CMakeLists.txt / CMakePresets.json / arm-none-eabi.cmake
 ├── stm32f407.ld / startup_stm32f407.s / stm32f407.h

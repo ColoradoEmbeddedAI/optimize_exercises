@@ -1,6 +1,6 @@
 # arm-none-eabi.cmake
 # CMake toolchain file for ARM Cortex-M4 bare-metal cross-compilation.
-# Copied from lab0_hello_world_soln/arm-none-eabi.cmake -- generic, not
+# Copied from lab0_hello_world_provided/arm-none-eabi.cmake -- generic, not
 # ExecuTorch-specific, so it's vendored here directly instead of pointed at
 # via ~/executorch/... (this project has no ExecuTorch dependency).
 

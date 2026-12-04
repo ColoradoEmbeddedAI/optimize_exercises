@@ -1,5 +1,5 @@
 # Pruning lab firmware. ExecuTorch import pattern and flags follow
-# ../../../lab0_hello_world_soln/CMakeLists.txt; see README.md.
+# ../../../lab0_hello_world_provided/CMakeLists.txt; see README.md.
 
 cmake_minimum_required(VERSION 3.20)
 project(pruning_lab CXX C ASM)

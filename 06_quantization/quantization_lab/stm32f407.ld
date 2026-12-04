@@ -8,7 +8,7 @@
  *   CCMRAM: 64 KB at 0x10000000  (CPU-only fast RAM, no DMA — ExecuTorch
  *                                 method_pool + input staging buffer)
  *
- * Copied from ../../../lab0_hello_world_soln/stm32f407.ld; the only
+ * Copied from ../../../lab0_hello_world_provided/stm32f407.ld; the only
  * change is the stack-space ASSERT at the end.
  */
 

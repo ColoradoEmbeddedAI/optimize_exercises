@@ -89,16 +89,16 @@ Each computes (almost) the same function as Model M, written differently. Each w
 
 ## Checking the numbers in the lecture documents
 
-This is a teacher-only tool: `scripts/check_numbers.py` and its baseline live in `memory_exercises_private` (with the slides and answer key it checks), and the student repo's `.gitignore` excludes them. Any change to the firmware moves its cycle counts and sizes a little (the linker places code differently), so after editing anything, re-run `scripts/capture_all.sh` and then, in the development directory:
+This is a teacher-only tool: `scripts/check_numbers.py` and its baseline live in `optimize_exercises_private` (with the slides and answer key it checks), and the student repo's `.gitignore` excludes them. Any change to the firmware moves its cycle counts and sizes a little (the linker places code differently), so after editing anything, re-run `scripts/capture_all.sh` and then, in the development directory:
 
 ```bash
 python3 scripts/check_numbers.py
 ```
 
-or, in `memory_exercises_private`, pointing it at the lab in a checkout of the student repo, where `results/` was captured:
+or, in `optimize_exercises_private`, pointing it at the lab in a checkout of the student repo, where `results/` was captured:
 
 ```bash
-python3 scripts/check_numbers.py --lab ~/gitrepos/memory_exercises/09_op_mapping_delegation/mapping_lab
+python3 scripts/check_numbers.py --lab ~/optimize_exercises/09_op_mapping_delegation/mapping_lab
 ```
 
 It checks every precise number in the slides, handout, answer key and this README against `results/`, at the precision shown (scaled to k or M where the text rounds). Numbers that can't appear in `results/` (differences, ratios, predictions, datasheet values) are listed in `scripts/check_numbers.baseline` once they've been checked by hand. The script prints anything that matches nothing and isn't in the baseline (stale or new numbers), and, whenever `results/` has changed, the accepted derived numbers too, since they can go stale as well. After fixing the documents, `--write-baseline` accepts the remaining derived numbers. Captures pasted into the answer key as code blocks aren't checked: re-paste them from `results/`.

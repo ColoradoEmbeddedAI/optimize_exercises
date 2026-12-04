@@ -1,7 +1,7 @@
 /* syscalls.c — Minimal newlib platform stubs for bare-metal STM32F407
  *
  * No ExecuTorch here, so no snprintf/vsnprintf overrides or PAL logging
- * stub are needed (compare lab0_hello_world_soln/src/syscalls.c, which
+ * stub are needed (compare lab0_hello_world_provided/src/syscalls.c, which
  * does need them). This project formats its own output by hand in
  * main.c instead of using printf -- see the comment there for why.
  */

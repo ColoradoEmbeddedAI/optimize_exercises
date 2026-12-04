@@ -20,7 +20,8 @@
  * Plumbing: clock_init()/UART/DWT are copied from
  * ../../04_memmovement/dma_bandwidth_lab/src/main.c (HSE -> PLL ->
  * 168 MHz, USART2 115200 8N1 on PA2, no printf). The ExecuTorch bring-up
- * follows ../../../lab0_hello_world_soln/src/main.cpp.
+ * follows the Lab 0 reference solution, src/main.cpp
+ * (in lab0_hello_world_private, under solution/).
  *
  * Memory placement (see README.md "Memory budget"):
  *   planned_pool  main SRAM   the activation arena; up to 112 KB for B2

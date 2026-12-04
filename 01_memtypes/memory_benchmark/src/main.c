@@ -14,7 +14,7 @@
  * other projects use direct register access (no HAL/CMSIS), so
  * HAL_Init()/SystemClock_Config()/CoreDebug/DWT-via-CMSIS and
  * __disable_irq()/__enable_irq() intrinsics are all replaced with the
- * same register-map style as lab0_hello_world_soln and wakeword_et_dev
+ * same register-map style as lab0_hello_world_provided and wakeword_et_dev
  * (see stm32f407.h).
  *
  * Clock: HSE -> PLL -> 168 MHz (see clock_init() below), not the 16 MHz

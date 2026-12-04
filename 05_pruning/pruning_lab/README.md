@@ -42,7 +42,7 @@ pruning_lab/
 │   └── memory_calc.py         memory-budgeting calculator, with B2 and C added
 ├── checkpoints/variant_{A,B,C}.pt   pre-trained (tracked; provided to students)
 ├── src/main.cpp               firmware: load, 10-image export check, DWT timing
-├── src/syscalls.c             newlib stubs (from lab0_hello_world_soln)
+├── src/syscalls.c             newlib stubs (from lab0_hello_world_provided)
 ├── scripts/run_variant.sh     export + build + flash + capture UART, one variant
 ├── CMakeLists.txt / CMakePresets.json / arm-none-eabi.cmake
 ├── stm32f407.ld / startup_stm32f407.s / stm32f407.h
@@ -199,7 +199,7 @@ Seeds are fixed, but CPU thread scheduling makes PyTorch training not bit-exact 
 ## Implementation notes
 
 - **Clock, UART and DWT** are copied from `../../04_memmovement/dma_bandwidth_lab`: HSE → PLL → 168 MHz, 5 flash wait states plus the ART Accelerator, and USART2 at 115200 8N1.
-- **ExecuTorch bring-up** follows `lab0_hello_world_soln/src/main.cpp`. The firmware reads the planned arena size from `MethodMeta` at load time and refuses to run if it doesn't fit `planned_pool`.
+- **ExecuTorch bring-up** follows the Lab 0 reference solution's `src/main.cpp` (in `lab0_hello_world_private`, under `solution/`). The firmware reads the planned arena size from `MethodMeta` at load time and refuses to run if it doesn't fit `planned_pool`.
 - **1 warm-up and 10 timed runs, not 5 + 50.** A full-width inference takes 1.4 s (the portable conv kernel costs about 177 cycles/MAC). Run-to-run spread is about 70 cycles out of 235 million, so extra runs only add waiting time.
 - **`syscalls.c`'s `memcpy`/`memset` are byte-at-a-time** (lab0's workaround for unaligned-access faults in the FlatBuffer parser). That's a fixed cost in every variant, and none of it is inside the timed region except whatever the kernels themselves copy.
 - **Test images:** the first test-set image of each class, embedded as normalized fp32 in `generated/test_images.h`, 40 KiB of Flash.
