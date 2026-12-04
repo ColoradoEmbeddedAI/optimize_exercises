@@ -60,7 +60,7 @@ quantization_lab/
 
 ## Prerequisites
 
-Everything from the pruning lab (`arm-none-eabi-gcc` 13.x, OpenOCD, CMake, Ninja, the ExecuTorch venv at `~/executorch/et-env`, a 3.3 V USB-UART adapter on PA2), plus three one-time additions for the Cortex-M backend. Together they take about 15 minutes.
+Everything from the pruning lab (setup parts 1B, 1C and 1D: `arm-none-eabi-gcc`, OpenOCD, CMake, Ninja, the ExecuTorch venv at `~/executorch/et-env`; and a 3.3 V USB-UART adapter on PA2), plus three one-time additions for the Cortex-M backend. Together they take about 15 minutes.
 
 ### 1. The TOSA serialization package (Python)
 

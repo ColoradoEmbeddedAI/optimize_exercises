@@ -52,7 +52,7 @@ distillation_lab/
 
 ## Prerequisites
 
-- **Parts 0–6:** the ExecuTorch venv from earlier labs (`~/executorch/et-env`), which has PyTorch. Nothing else; there's no torchvision dependency.
+- **Parts 0–6:** the ExecuTorch venv from setup part 1C, ExecuTorch (`~/executorch/et-env`), which has PyTorch. Nothing else; there's no torchvision dependency.
 - **Part 5's board step:** everything from the quantization lab: `arm-none-eabi-gcc` 13.x, OpenOCD, CMake, Ninja, a 3.3 V USB-UART adapter on PA2, and its ExecuTorch tree with the Cortex-M backend and CMSIS-NN at `~/executorch/executorch-build/cortex-m4-cmsis`, plus the CMSIS-NN checkout at `~/executorch/CMSIS-NN`. Follow "Prerequisites" in [`../../06_quantization/quantization_lab/README.md`](../../06_quantization/quantization_lab/README.md). `cmake --preset stm32` checks for the tree and the portable ops this lab needs (`aten::addmm`, `aten::permute_copy`, `aten::relu`, `dim_order_ops::_clone_dim_order`).
 
 ## Running it

@@ -26,9 +26,8 @@ CPI = 1.0 would mean Renode's prediction was perfect. Anything above 1.0 is the 
 
 ### What you need
 
-- The ARM cross-compiler and build tools from earlier labs: `arm-none-eabi-gcc`, `cmake` (3.20 or newer) and `ninja`
-- `openocd` (to flash the board) and `picocom` (to read its output)
-- Renode, installed at `~/renode_portable`, with its Python venv at `~/renode_portable/renode-venv/`
+- Setup part 1B (ARM toolchain and Renode): `arm-none-eabi-gcc`, `cmake`, `ninja`, and Renode at `~/renode_portable` with its Python venv at `~/renode_portable/renode-venv/`
+- Setup part 1D (STM32F4 Discovery board): `openocd` (to flash the board) and `picocom` (to read its output)
 - The Discovery board connected by USB (for flashing), plus a 3.3V USB-UART adapter (for its output)
 
 All commands below are run from the lab project directory:

@@ -274,13 +274,9 @@ cmake --build build --target disasm   # optional: full disassembly
 ## Running under Renode
 
 `platforms/`, `scripts/`, and `tests/` hold Renode assets for running this
-firmware without physical hardware. This assumes Renode is already
-installed at `~/renode_portable` (a portable release, e.g. v1.16.1) with
-a `renode-venv` virtualenv holding `robotframework`/`psutil` for
-`renode-test` — if you need to set that up from scratch, any course
-Renode-installation guide for this board (e.g. the one accompanying a
-`first_renode`-style blink/UART project, if your course has one) covers
-it; the steps aren't specific to this project.
+firmware without physical hardware. This assumes setup part 1B (ARM
+toolchain and Renode): Renode at `~/renode_portable` with a `renode-venv`
+virtualenv holding `robotframework`/`psutil` for `renode-test`.
 
 `platforms/stm32f4_discovery_full.repl` starts from Renode's stock
 `platforms/boards/stm32f4_discovery.repl` and corrects it to match this

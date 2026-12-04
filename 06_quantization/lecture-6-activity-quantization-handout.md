@@ -14,7 +14,7 @@ Companion project: [`quantization_lab/`](quantization_lab/). Its `README.md` has
 
 ## 0. Setup
 
-- The ExecuTorch environment from earlier labs, plus three one-time additions for ExecuTorch's Cortex-M backend: the TOSA serialization package, a CMSIS-NN checkout, and an ExecuTorch build with CMSIS-NN. Follow "Prerequisites" in `quantization_lab/README.md` (about 15 minutes). Check with:
+- The ExecuTorch environment from setup part 1C (ExecuTorch), plus three one-time additions for ExecuTorch's Cortex-M backend: the TOSA serialization package, a CMSIS-NN checkout, and an ExecuTorch build with CMSIS-NN. Follow "Prerequisites" in `quantization_lab/README.md` (about 15 minutes). Check with:
   ```bash
   source ~/executorch/et-env/bin/activate
   python3 -c "from executorch.backends.cortex_m.quantizer.quantizer import CortexMQuantizer; print('ok')"

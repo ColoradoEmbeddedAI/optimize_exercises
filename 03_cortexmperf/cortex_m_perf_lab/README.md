@@ -89,7 +89,8 @@ be tried by hand, e.g. `cmake --preset f32-hard -B build/f32-softfp
 scripts/renode_run.sh f32-hard      # or f32-soft, q15-scalar, q15-simd
 ```
 
-The script assumes Renode's portable release at `~/renode_portable`,
+The script assumes Renode from setup part 1B (ARM toolchain and Renode),
+at `~/renode_portable`,
 with its venv at `~/renode_portable/renode-venv/` (override the
 directory with `RENODE_HOME`). It uses
 `platforms/stm32f4_discovery_full.repl`, copied from `memory_benchmark`,

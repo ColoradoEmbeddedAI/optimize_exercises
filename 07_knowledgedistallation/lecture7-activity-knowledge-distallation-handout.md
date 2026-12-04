@@ -17,7 +17,7 @@ Companion project: [`distillation_lab/`](distillation_lab/). Its `README.md` has
 
 ## 0. Setup
 
-- The ExecuTorch Python environment from earlier labs, which has PyTorch:
+- The ExecuTorch Python environment from setup part 1C (ExecuTorch), which has PyTorch:
   ```bash
   source ~/executorch/et-env/bin/activate
   ```
