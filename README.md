@@ -16,8 +16,6 @@ some projects also run in Renode.
 | `05_pruning` | Pruning |
 | `06_quantization` | Quantization |
 | `07_knowledgedistallation` | Knowledge distillation |
-| `08_characterize_and_budget` | Characterizing and budgeting a model's execution |
-| `09_op_mapping_delegation` | Op mapping, delegation and footprint |
 
 Setup parts used: 1B (ARM toolchain and Renode), 1C (ExecuTorch) and 1D
 (STM32F4 Discovery board). Some projects add steps of their own, such as an

@@ -39,24 +39,3 @@ model_b_memory_profile.json
 07_knowledgedistallation/distillation_lab/checkpoints/student_3*.pt
 07_knowledgedistallation/distillation_lab/python/__pycache__/
 07_knowledgedistallation/distillation_lab/figures/
-
-# 08_characterize_and_budget/characterize_lab and 09_op_mapping_delegation/mapping_lab:
-# same pattern. checkpoints/ is tracked (provided). figures/ and the number
-# checker (scripts/check_numbers.*) are teacher-only and live in
-# optimize_exercises_private.
-08_characterize_and_budget/characterize_lab/data/
-08_characterize_and_budget/characterize_lab/build/
-08_characterize_and_budget/characterize_lab/generated/
-08_characterize_and_budget/characterize_lab/pte/
-08_characterize_and_budget/characterize_lab/results/
-08_characterize_and_budget/characterize_lab/python/__pycache__/
-08_characterize_and_budget/characterize_lab/figures/
-08_characterize_and_budget/characterize_lab/scripts/check_numbers.*
-09_op_mapping_delegation/mapping_lab/data/
-09_op_mapping_delegation/mapping_lab/build/
-09_op_mapping_delegation/mapping_lab/generated/
-09_op_mapping_delegation/mapping_lab/pte/
-09_op_mapping_delegation/mapping_lab/results/
-09_op_mapping_delegation/mapping_lab/python/__pycache__/
-09_op_mapping_delegation/mapping_lab/figures/
-09_op_mapping_delegation/mapping_lab/scripts/check_numbers.*
