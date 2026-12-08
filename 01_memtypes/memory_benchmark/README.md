@@ -2,9 +2,9 @@
 
 Buildable, flashable STM32F407VG firmware for
 [`../lecture1-activity-memory-benchmark-handout.md`](../lecture1-activity-memory-benchmark-handout.md)
-(hand out to students) /
-[`../lecture1-activity-memory-benchmark-answers.md`](../lecture1-activity-memory-benchmark-answers.md)
-(instructor reference, with every task answered — including real captured
+(hand out to students). The answer key, `lecture1-activity-memory-benchmark-answers.md`, is in the
+instructor repo `optimize_exercises_private`
+(with every task answered — including real captured
 Renode output).
 Times SRAM, CCM RAM, and Flash reads/writes using the Cortex-M4's DWT
 cycle counter and prints the results over USART2.
@@ -315,9 +315,9 @@ regardless of region. These Renode assets are useful for confirming the
 firmware's control flow/clock/UART behavior without hardware, or as a
 DWT-enabled platform-file starting point for a different project where
 memory-region timing isn't the point — not for the SRAM-vs-CCM-vs-Flash
-comparison this project exists to make. See
-`../lecture1-activity-memory-benchmark-answers.md` ("Running under
-Renode?") for the actual captured numbers demonstrating this.
+comparison this project exists to make. The answer key (`lecture1-activity-memory-benchmark-answers.md` in
+`optimize_exercises_private`, "Running under Renode?") has the actual
+captured numbers demonstrating this.
 
 ## Extension: measuring Flash write cost directly
 

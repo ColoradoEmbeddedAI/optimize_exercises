@@ -2,9 +2,9 @@
 
 Buildable, flashable STM32F407VG firmware for
 [`../lecture3-activity-fpu-simd-handout.md`](../lecture3-activity-fpu-simd-handout.md)
-(hand out to students) /
-[`../lecture3-activity-fpu-simd-answers.md`](../lecture3-activity-fpu-simd-answers.md)
-(instructor reference, with every question answered against real captured
+(hand out to students). The answer key, `lecture3-activity-fpu-simd-answers.md`, is in the
+instructor repo `optimize_exercises_private`
+(with every question answered against real captured
 hardware output).
 
 Each build times **one** dot-product kernel with the Cortex-M4's DWT

@@ -2,9 +2,9 @@
 
 Buildable, flashable STM32F407VG firmware for
 [`../lecture4-activity-dma-bandwidth-handout.md`](../lecture4-activity-dma-bandwidth-handout.md)
-(hand out to students) /
-[`../lecture4-activity-dma-bandwidth-answers.md`](../lecture4-activity-dma-bandwidth-answers.md)
-(instructor reference, with every task answered against real captured
+(hand out to students). The answer key, `lecture4-activity-dma-bandwidth-answers.md`, is in the
+instructor repo `optimize_exercises_private`
+(with every task answered against real captured
 hardware output).
 
 Measures, using the Cortex-M4's DWT cycle counter:
