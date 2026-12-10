@@ -1,4 +1,4 @@
-Requires setup 1B, 1C, 1D (setup v2)
+Requires setup [1B](https://github.com/ColoradoEmbeddedAI/setup/blob/main/parts/1B-arm-toolchain-and-renode.md), [1C](https://github.com/ColoradoEmbeddedAI/setup/blob/main/parts/1C-executorch.md), [1D](https://github.com/ColoradoEmbeddedAI/setup/blob/main/parts/1D-stm32f4-discovery-board.md) ([setup v2](https://github.com/ColoradoEmbeddedAI/setup))
 
 # optimize_exercises
 
@@ -17,7 +17,7 @@ some projects also run in Renode.
 | `06_quantization` | Quantization |
 | `07_knowledgedistallation` | Knowledge distillation |
 
-Setup parts used: 1B (ARM toolchain and Renode), 1C (ExecuTorch) and 1D
-(STM32F4 Discovery board). Some projects add steps of their own, such as an
+Setup parts used: [1B (ARM toolchain and Renode)](https://github.com/ColoradoEmbeddedAI/setup/blob/main/parts/1B-arm-toolchain-and-renode.md), [1C (ExecuTorch)](https://github.com/ColoradoEmbeddedAI/setup/blob/main/parts/1C-executorch.md) and [1D
+(STM32F4 Discovery board)](https://github.com/ColoradoEmbeddedAI/setup/blob/main/parts/1D-stm32f4-discovery-board.md). Some projects add steps of their own, such as an
 ExecuTorch build with a project's op list or with CMSIS-NN; their READMEs
 list them.
