@@ -274,8 +274,8 @@ cmake --build build --target disasm   # optional: full disassembly
 ## Running under Renode
 
 `platforms/`, `scripts/`, and `tests/` hold Renode assets for running this
-firmware without physical hardware. This assumes setup part 1B (ARM
-toolchain and Renode): Renode at `~/renode_portable` with a `renode-venv`
+firmware without physical hardware. This assumes [setup part 1B (ARM
+toolchain and Renode)](https://github.com/ColoradoEmbeddedAI/setup/blob/main/parts/1B-arm-toolchain-and-renode.md): Renode at `~/renode_portable` with a `renode-venv`
 virtualenv holding `robotframework`/`psutil` for `renode-test`.
 
 `platforms/stm32f4_discovery_full.repl` starts from Renode's stock

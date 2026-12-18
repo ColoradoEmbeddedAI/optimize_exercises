@@ -89,7 +89,7 @@ be tried by hand, e.g. `cmake --preset f32-hard -B build/f32-softfp
 scripts/renode_run.sh f32-hard      # or f32-soft, q15-scalar, q15-simd
 ```
 
-The script assumes Renode from setup part 1B (ARM toolchain and Renode),
+The script assumes Renode from [setup part 1B (ARM toolchain and Renode)](https://github.com/ColoradoEmbeddedAI/setup/blob/main/parts/1B-arm-toolchain-and-renode.md),
 at `~/renode_portable`,
 with its venv at `~/renode_portable/renode-venv/` (override the
 directory with `RENODE_HOME`). It uses

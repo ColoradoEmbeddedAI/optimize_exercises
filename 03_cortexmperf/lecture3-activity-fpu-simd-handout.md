@@ -26,8 +26,8 @@ CPI = 1.0 would mean Renode's prediction was perfect. Anything above 1.0 is the 
 
 ### What you need
 
-- Setup part 1B (ARM toolchain and Renode): `arm-none-eabi-gcc`, `cmake`, `ninja`, and Renode at `~/renode_portable` with its Python venv at `~/renode_portable/renode-venv/`
-- Setup part 1D (STM32F4 Discovery board): `openocd` (to flash the board) and `picocom` (to read its output)
+- Setup part [1B (ARM toolchain and Renode)](https://github.com/ColoradoEmbeddedAI/setup/blob/main/parts/1B-arm-toolchain-and-renode.md): `arm-none-eabi-gcc`, `cmake`, `ninja`, and Renode at `~/renode_portable` with its Python venv at `~/renode_portable/renode-venv/`
+- Setup part [1D (STM32F4 Discovery board)](https://github.com/ColoradoEmbeddedAI/setup/blob/main/parts/1D-stm32f4-discovery-board.md): `openocd` (to flash the board) and `picocom` (to read its output)
 - The Discovery board connected by USB (for flashing), plus a 3.3V USB-UART adapter (for its output)
 
 All commands below are run from the lab project directory:

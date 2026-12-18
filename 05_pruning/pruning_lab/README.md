@@ -58,9 +58,9 @@ pruning_lab/
 
 The same setup as every other ExecuTorch project in this course:
 
-- Setup parts 1B (ARM toolchain and Renode) and 1D (STM32F4 Discovery board): `arm-none-eabi-gcc`, OpenOCD, CMake, and Ninja
+- Setup parts [1B (ARM toolchain and Renode)](https://github.com/ColoradoEmbeddedAI/setup/blob/main/parts/1B-arm-toolchain-and-renode.md) and [1D (STM32F4 Discovery board)](https://github.com/ColoradoEmbeddedAI/setup/blob/main/parts/1D-stm32f4-discovery-board.md): `arm-none-eabi-gcc`, OpenOCD, CMake, and Ninja
 - ExecuTorch **release/1.2**, built for Cortex-M4 at `~/executorch/executorch-build/cortex-m4`, **with this lab's six ops in its op list**. `cmake --preset stm32` checks this; see "ExecuTorch kernels" below if it fails.
-- The ExecuTorch Python venv at `~/executorch/et-env` (setup part 1C, ExecuTorch)
+- The ExecuTorch Python venv at `~/executorch/et-env` ([setup part 1C, ExecuTorch](https://github.com/ColoradoEmbeddedAI/setup/blob/main/parts/1C-executorch.md))
 
 No `torchvision` is needed; `data.py` reads the raw dataset files itself.
 

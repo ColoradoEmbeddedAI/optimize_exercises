@@ -13,7 +13,7 @@ Companion project: [`pruning_lab/`](pruning_lab/). Its `README.md` has the full 
 
 ## 0. Setup
 
-- The ExecuTorch Python environment from setup part 1C (ExecuTorch):
+- The ExecuTorch Python environment from [setup part 1C (ExecuTorch)](https://github.com/ColoradoEmbeddedAI/setup/blob/main/parts/1C-executorch.md):
   ```bash
   source ~/executorch/et-env/bin/activate
   python3 -c "import torch, executorch; print('ok')"
